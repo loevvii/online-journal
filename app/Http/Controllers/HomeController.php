@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     /**
-     * Display the application shell home page.
+     * Send visitors to the dashboard or login screen.
      */
-    public function __invoke(): Response
+    public function __invoke(Request $request): RedirectResponse
     {
-        return Inertia::render('home');
+        return redirect()->route($request->user() ? 'dashboard' : 'login');
     }
 }

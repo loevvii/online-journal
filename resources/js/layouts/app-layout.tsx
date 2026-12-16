@@ -1,6 +1,11 @@
 import { Link } from '@inertiajs/react';
+import { Icon } from '@/components/icons';
+import { FlashBanner } from '@/components/flash-banner';
+import { MobileNav } from '@/components/mobile-nav';
+import { AppSidebar } from '@/components/app-sidebar';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { dashboard } from '@/routes';
 import type { ReactNode } from 'react';
-import { home } from '@/routes';
 
 type AppLayoutProps = {
     children: ReactNode;
@@ -8,36 +13,32 @@ type AppLayoutProps = {
 
 export default function AppLayout({ children }: AppLayoutProps) {
     return (
-        <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-            <header className="border-b border-stone-200/80 bg-white/90 dark:border-stone-800 dark:bg-stone-950/90">
-                <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-                    <Link
-                        href={home()}
-                        className="flex items-center gap-2.5 rounded-md text-sm font-semibold tracking-tight text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 dark:text-stone-50"
-                    >
-                        <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-600 text-xs font-bold text-white shadow-sm dark:bg-emerald-500 dark:text-emerald-950">
-                            VJ
-                        </span>
-                        <span>Virtual Journal</span>
-                    </Link>
-                    <span className="hidden text-sm text-stone-500 sm:block dark:text-stone-400">
-                        Journal · Tasks · Habits · Sketches
-                    </span>
-                </div>
-            </header>
+        <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-50">
+            <div className="flex min-h-screen">
+                <AppSidebar />
 
-            <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-                {children}
-            </main>
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-stone-200 bg-stone-50/95 px-4 backdrop-blur md:hidden dark:border-stone-800 dark:bg-stone-950/95">
+                        <Link
+                            href={dashboard()}
+                            className="flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:text-stone-50"
+                        >
+                            <span className="flex size-7 items-center justify-center rounded-lg bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900">
+                                <Icon name="journal" className="size-3.5" />
+                            </span>
+                            <span>Daybook</span>
+                        </Link>
+                        <ThemeToggle />
+                    </header>
 
-            <footer className="border-t border-stone-200/80 dark:border-stone-800">
-                <div className="mx-auto flex w-full max-w-5xl flex-col gap-1 px-4 py-5 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-stone-400">
-                    <span>Virtual Journal</span>
-                    <span>
-                        Built with Laravel, Inertia, React, and Tailwind CSS.
-                    </span>
+                    <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+                        <FlashBanner />
+                        {children}
+                    </main>
                 </div>
-            </footer>
+            </div>
+
+            <MobileNav />
         </div>
     );
 }

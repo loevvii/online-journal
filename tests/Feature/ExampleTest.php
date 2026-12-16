@@ -1,13 +1,15 @@
 <?php
 
-use Inertia\Testing\AssertableInertia as Assert;
+use App\Models\User;
 
-test('renders the application home page', function () {
-    $response = $this->get(route('home'));
+test('redirects guests from the home page to login', function () {
+    $this->get(route('home'))->assertRedirect(route('login'));
+});
 
-    $response->assertOk();
-    $response->assertInertia(fn (Assert $page) => $page
-        ->component('home')
-        ->where('name', config('app.name'))
-    );
+test('redirects authenticated users from the home page to the dashboard', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('home'))
+        ->assertRedirect(route('dashboard'));
 });

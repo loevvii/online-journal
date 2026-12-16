@@ -1,0 +1,90 @@
+export type NoteCategory = {
+    id: number;
+    name: string;
+};
+
+export type NoteSort =
+    | 'created_desc'
+    | 'created_asc'
+    | 'updated_desc'
+    | 'updated_asc';
+
+export type NoteRecord = {
+    id: number;
+    title: string;
+    content: string;
+    preview: string;
+    isPinned: boolean;
+    category: NoteCategory | null;
+    createdAt: string | null;
+    updatedAt: string | null;
+};
+
+export type RecentNote = Pick<
+    NoteRecord,
+    'id' | 'title' | 'preview' | 'createdAt'
+>;
+
+export type NoteFilters = {
+    search: string;
+    category: number | null;
+    sort: NoteSort;
+};
+
+export type TaskPriority = 'low' | 'medium' | 'high';
+
+export type TodoStatsSummary = {
+    total: number;
+    completed: number;
+    pending: number;
+    overdue: number;
+    completionRate: number;
+};
+
+export type TodoListSummary = {
+    id: number;
+    name: string;
+    description: string | null;
+    tasksCount: number;
+    pendingCount: number;
+    createdAt: string | null;
+    updatedAt: string | null;
+};
+
+export type TodoTask = {
+    id: number;
+    todoListId: number;
+    title: string;
+    description: string | null;
+    priority: TaskPriority;
+    dueDate: string | null;
+    isCompleted: boolean;
+    completedAt: string | null;
+    createdAt: string | null;
+    updatedAt: string | null;
+};
+
+export type TodoListDetail = TodoListSummary & {
+    tasks: TodoTask[];
+};
+
+export type TodoStatusFilter = 'all' | 'pending' | 'completed';
+export type TodoSort = 'created' | 'priority' | 'due_date';
+
+export type TodoFilters = {
+    list: number | null;
+    status: TodoStatusFilter;
+    sort: TodoSort;
+};
+
+export type TodoListOption = {
+    id: number;
+    name: string;
+};
+
+export type HabitSummary = {
+    totalCompletions: number;
+    completionRate: number;
+    currentStreak: number;
+    longestStreak: number;
+};

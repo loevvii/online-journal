@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -39,5 +39,45 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the user's notes.
+     *
+     * @return HasMany<Note, $this>
+     */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(Note::class);
+    }
+
+    /**
+     * Get the user's note categories.
+     *
+     * @return HasMany<NoteCategory, $this>
+     */
+    public function noteCategories(): HasMany
+    {
+        return $this->hasMany(NoteCategory::class);
+    }
+
+    /**
+     * Get the user's to-do lists.
+     *
+     * @return HasMany<TodoList, $this>
+     */
+    public function todoLists(): HasMany
+    {
+        return $this->hasMany(TodoList::class);
+    }
+
+    /**
+     * Get the user's tasks.
+     *
+     * @return HasMany<TodoTask, $this>
+     */
+    public function todoTasks(): HasMany
+    {
+        return $this->hasMany(TodoTask::class);
     }
 }

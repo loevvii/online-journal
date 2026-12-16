@@ -1,22 +1,37 @@
-import { StatCard } from '@/components/stat-card';
 import type { TodoStatsSummary } from '@/types/daybook';
 
 type TodoStatsWidgetProps = {
     stats: TodoStatsSummary;
 };
 
+const metrics = [
+    { key: 'total', label: 'Total' },
+    { key: 'completed', label: 'Done' },
+    { key: 'pending', label: 'Pending' },
+    { key: 'overdue', label: 'Overdue' },
+] as const;
+
 export function TodoStatsWidget({ stats }: TodoStatsWidgetProps) {
     return (
-        <div className="flex flex-1 flex-col gap-3">
-            <div className="grid grid-cols-2 gap-2">
-                <StatCard label="Total" value={stats.total} />
-                <StatCard label="Completed" value={stats.completed} />
-                <StatCard label="Pending" value={stats.pending} />
-                <StatCard label="Overdue" value={stats.overdue} />
+        <div className="flex flex-1 flex-col gap-2.5">
+            <div className="grid grid-cols-4 gap-1.5">
+                {metrics.map((metric) => (
+                    <div
+                        key={metric.key}
+                        className="flex min-w-0 flex-col gap-0.5 rounded-lg border border-stone-200 bg-stone-50/70 px-2 py-1.5 dark:border-stone-800 dark:bg-stone-950/50"
+                    >
+                        <span className="text-[10px] leading-3 font-medium text-stone-500 dark:text-stone-400">
+                            {metric.label}
+                        </span>
+                        <span className="text-base leading-6 font-semibold tracking-tight text-stone-900 dark:text-stone-50">
+                            {stats[metric.key]}
+                        </span>
+                    </div>
+                ))}
             </div>
 
-            <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between text-xs">
+            <div className="flex flex-col gap-1">
+                <div className="flex items-center justify-between text-[11px]">
                     <span className="font-medium text-stone-600 dark:text-stone-400">
                         Completion
                     </span>
@@ -25,7 +40,7 @@ export function TodoStatsWidget({ stats }: TodoStatsWidgetProps) {
                     </span>
                 </div>
                 <div
-                    className="h-2 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
+                    className="h-1.5 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
                     role="progressbar"
                     aria-label="Task completion rate"
                     aria-valuemin={0}

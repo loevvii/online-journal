@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { HabitHeatmapWeek, HabitLevel } from '@/lib/habits';
-import { formatLongDate, formatMonthShort, formatShortDate } from '@/lib/dates';
+import { formatMonthShort, formatShortDate } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 
 const CELL_SIZE = 16;
@@ -57,7 +57,7 @@ export function HabitHeatmap({ weeks, weekdayLabels }: HabitHeatmapProps) {
     });
 
     return (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
             <div className="flex gap-2">
                 <div className="flex shrink-0 flex-col gap-[3px] pt-5">
                     {weekdayLabels.map((label) => (
@@ -146,19 +146,19 @@ export function HabitHeatmap({ weeks, weekdayLabels }: HabitHeatmapProps) {
                 </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-stone-500 dark:text-stone-400">
                 <p aria-live="polite" className="min-h-4">
                     {selectedDay
-                        ? `${formatLongDate(selectedDay.date)}: ${selectedDay.count} ${selectedDay.count === 1 ? 'completion' : 'completions'}`
-                        : 'Hover or tap a day to view activity.'}
+                        ? `${formatShortDate(selectedDay.date)} · ${selectedDay.count} ${selectedDay.count === 1 ? 'completion' : 'completions'}`
+                        : 'Hover or tap a day'}
                 </p>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1">
                     <span>Less</span>
                     {([0, 1, 2, 3, 4, 5] as HabitLevel[]).map((level) => (
                         <span
                             key={level}
                             className={cn(
-                                'size-3 rounded-[2px]',
+                                'size-2.5 rounded-[2px]',
                                 levelClasses[level],
                             )}
                             aria-hidden="true"

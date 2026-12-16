@@ -12,8 +12,8 @@ export function AppSidebar() {
     const user = props.auth.user;
 
     return (
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-stone-200 bg-white md:flex dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex h-16 items-center border-b border-stone-200 px-5 dark:border-stone-800">
+        <aside className="sticky top-4 hidden h-[calc(100vh-2rem)] w-60 shrink-0 flex-col gap-4 rounded-xl border border-stone-200 bg-white p-4 md:flex dark:border-stone-800 dark:bg-stone-900">
+            <div className="flex items-center px-1">
                 <Link
                     href={dashboard()}
                     className="flex items-center gap-2.5 rounded-md text-base font-semibold tracking-tight text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:text-stone-50"
@@ -27,7 +27,7 @@ export function AppSidebar() {
 
             <nav
                 aria-label="Primary"
-                className="flex-1 overflow-y-auto px-3 py-4"
+                className="min-h-0 flex-1 overflow-y-auto"
             >
                 <ul className="flex flex-col gap-1">
                     {mainNavigation.map((item) => {
@@ -67,8 +67,8 @@ export function AppSidebar() {
                 </ul>
             </nav>
 
-            <div className="border-t border-stone-200 p-3 dark:border-stone-800">
-                <div className="flex items-center gap-3 px-1 py-2">
+            <div className="border-t border-stone-200 pt-4 dark:border-stone-800">
+                <div className="flex items-center gap-3 px-1">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stone-200 text-xs font-semibold text-stone-700 dark:bg-stone-700 dark:text-stone-100">
                         {getInitials(user?.name ?? 'Daybook user')}
                     </span>
@@ -81,7 +81,7 @@ export function AppSidebar() {
                         </p>
                     </div>
                 </div>
-                <div className="mt-2 flex items-center gap-2">
+                <div className="mt-3 flex items-center gap-2">
                     <ThemeToggle />
                     <Link
                         href={logout()}

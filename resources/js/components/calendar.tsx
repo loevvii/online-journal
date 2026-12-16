@@ -54,36 +54,42 @@ export function Calendar() {
     }
 
     return (
-        <div className="flex min-w-0 flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1">
+                <div className="flex min-w-0 items-center gap-2">
                     <button
                         type="button"
                         onClick={() => changeMonth(-1)}
                         aria-label="Previous month"
-                        className={iconButtonClassName}
+                        className={cn(
+                            iconButtonClassName,
+                            'lg:min-h-9 lg:min-w-9',
+                        )}
                     >
                         <Icon name="chevronLeft" className="size-4" />
                     </button>
+                    <h3
+                        aria-live="polite"
+                        className="min-w-0 text-center text-sm font-semibold whitespace-nowrap text-stone-900 dark:text-stone-100"
+                    >
+                        {formatMonthYear(viewDate)}
+                    </h3>
                     <button
                         type="button"
                         onClick={() => changeMonth(1)}
                         aria-label="Next month"
-                        className={iconButtonClassName}
+                        className={cn(
+                            iconButtonClassName,
+                            'lg:min-h-9 lg:min-w-9',
+                        )}
                     >
                         <Icon name="chevronRight" className="size-4" />
                     </button>
                 </div>
-                <h3
-                    aria-live="polite"
-                    className="text-sm font-semibold text-stone-900 dark:text-stone-100"
-                >
-                    {formatMonthYear(viewDate)}
-                </h3>
                 <button
                     type="button"
                     onClick={selectToday}
-                    className="min-h-10 rounded-lg px-2.5 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+                    className="min-h-10 rounded-lg px-2.5 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 lg:min-h-9 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                 >
                     Today
                 </button>
@@ -115,7 +121,7 @@ export function Calendar() {
                             aria-current={isToday ? 'date' : undefined}
                             aria-label={`${formatLongDate(date)}${hasActivity ? ', has activity' : ''}`}
                             className={cn(
-                                'relative flex min-h-9 min-w-0 flex-col items-center justify-center rounded-lg text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 sm:min-h-10 sm:text-sm lg:min-h-8',
+                                'relative flex min-h-9 min-w-0 flex-col items-center justify-center rounded-lg text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 sm:min-h-10 sm:text-sm lg:min-h-7',
                                 selected
                                     ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                                     : inCurrentMonth
@@ -129,7 +135,7 @@ export function Calendar() {
                             <span>{date.getDate()}</span>
                             <span
                                 className={cn(
-                                    'absolute bottom-1 h-1 w-1 rounded-full',
+                                    'absolute bottom-0.5 h-1 w-1 rounded-full lg:bottom-0.5',
                                     hasActivity
                                         ? selected
                                             ? 'bg-emerald-300 dark:bg-emerald-700'
@@ -143,7 +149,7 @@ export function Calendar() {
                 })}
             </div>
 
-            <p className="text-xs text-stone-500 dark:text-stone-400">
+            <p className="text-[11px] text-stone-500 dark:text-stone-400">
                 Selected:{' '}
                 <span className="font-medium text-stone-700 dark:text-stone-200">
                     {formatLongDate(selectedDate)}

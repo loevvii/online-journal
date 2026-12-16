@@ -19,11 +19,11 @@ export function DashboardCard({
     return (
         <section
             className={cn(
-                'flex min-w-0 flex-col rounded-xl border border-stone-200 bg-white p-4 sm:p-5 dark:border-stone-800 dark:bg-stone-900',
+                'flex min-w-0 flex-col rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900',
                 className,
             )}
         >
-            <div className="mb-4 flex items-start justify-between gap-3">
+            <div className="mb-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                     <h2 className="text-sm font-semibold tracking-tight text-stone-900 dark:text-stone-100">
                         {title}

@@ -147,3 +147,23 @@ export type CalendarAgenda = {
     tasks: CalendarAgendaTask[];
     habits: CalendarAgendaHabit[];
 };
+
+export type DrawingTool = 'pen' | 'eraser';
+
+export type DrawingPoint = [number, number];
+
+export type DrawingStroke = {
+    tool: DrawingTool;
+    color: string;
+    size: number;
+    points: DrawingPoint[];
+};
+
+export type DrawingRecord = {
+    id: number;
+    title: string;
+    strokes: DrawingStroke[];
+    strokesCount: number;
+    createdAt: string | null;
+    updatedAt: string | null;
+};

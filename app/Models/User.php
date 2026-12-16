@@ -111,4 +111,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(HabitCompletion::class);
     }
+
+    /**
+     * Get the user's drawings.
+     *
+     * @return HasMany<Drawing, $this>
+     */
+    public function drawings(): HasMany
+    {
+        return $this->hasMany(Drawing::class);
+    }
 }

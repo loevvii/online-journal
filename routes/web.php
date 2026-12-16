@@ -54,6 +54,11 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/habits/{habit}/completions/{date}', [HabitCompletionController::class, 'destroy'])->name('habits.completions.destroy');
 
     Route::get('/sketchbook', [SketchbookController::class, 'index'])->name('sketchbook');
+    Route::get('/sketchbook/create', [SketchbookController::class, 'create'])->name('sketchbook.create');
+    Route::post('/sketchbook', [SketchbookController::class, 'store'])->name('sketchbook.store');
+    Route::get('/sketchbook/{drawing}', [SketchbookController::class, 'show'])->name('sketchbook.show');
+    Route::patch('/sketchbook/{drawing}', [SketchbookController::class, 'update'])->name('sketchbook.update');
+    Route::delete('/sketchbook/{drawing}', [SketchbookController::class, 'destroy'])->name('sketchbook.destroy');
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');

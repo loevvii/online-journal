@@ -18,9 +18,13 @@ import type { TodoListSummary } from '@/types/daybook';
 
 type NewListDialogProps = {
     onClose: () => void;
+    stayOnPage?: boolean;
 };
 
-export function NewListDialog({ onClose }: NewListDialogProps) {
+export function NewListDialog({
+    onClose,
+    stayOnPage = false,
+}: NewListDialogProps) {
     const nameId = useId();
     const descriptionId = useId();
     const nameErrorId = useId();
@@ -29,6 +33,7 @@ export function NewListDialog({ onClose }: NewListDialogProps) {
         useForm({
             name: '',
             description: '',
+            stay_on_page: stayOnPage,
         });
 
     function handleClose() {

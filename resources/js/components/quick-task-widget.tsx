@@ -1,8 +1,9 @@
 import { useForm } from '@inertiajs/react';
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { FormEvent } from 'react';
 import { store as storeTask } from '@/actions/App/Http/Controllers/TodoTaskController';
 import { Icon } from '@/components/icons';
+import { NewListDialog } from '@/components/todos/list-dialogs';
 import {
     errorTextClassName,
     inputClassName,
@@ -21,12 +22,19 @@ export function QuickTaskWidget({ todoLists }: QuickTaskWidgetProps) {
     const listId = useId();
     const titleErrorId = useId();
     const dueDateErrorId = useId();
+    const [newListOpen, setNewListOpen] = useState(false);
 
     const { data, setData, post, processing, errors, reset } = useForm({
         title: '',
         due_date: '',
         todo_list_id: todoLists[0] ? String(todoLists[0].id) : '',
     });
+
+    useEffect(() => {
+        if (data.todo_list_id === '' && todoLists.length > 0) {
+            setData('todo_list_id', String(todoLists[0].id));
+        }
+    }, [data.todo_list_id, setData, todoLists]);
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -72,9 +80,18 @@ export function QuickTaskWidget({ todoLists }: QuickTaskWidgetProps) {
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="flex flex-col gap-1.5">
-                        <label htmlFor={listId} className={labelClassName}>
-                            Task list
-                        </label>
+                        <div className="flex items-center justify-between gap-2">
+                            <label htmlFor={listId} className={labelClassName}>
+                                Task list
+                            </label>
+                            <button
+                                type="button"
+                                onClick={() => setNewListOpen(true)}
+                                className="text-[11px] font-medium text-stone-600 underline underline-offset-2 transition-colors hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:text-stone-400 dark:hover:text-stone-100"
+                            >
+                                New list
+                            </button>
+                        </div>
                         <select
                             id={listId}
                             name="todo_list_id"
@@ -84,11 +101,15 @@ export function QuickTaskWidget({ todoLists }: QuickTaskWidgetProps) {
                             }
                             className={inputClassName}
                         >
-                            {todoLists.map((list) => (
-                                <option key={list.id} value={list.id}>
-                                    {list.name}
-                                </option>
-                            ))}
+                            {todoLists.length === 0 ? (
+                                <option value="">No lists yet</option>
+                            ) : (
+                                todoLists.map((list) => (
+                                    <option key={list.id} value={list.id}>
+                                        {list.name}
+                                    </option>
+                                ))
+                            )}
                         </select>
                     </div>
 
@@ -133,7 +154,9 @@ export function QuickTaskWidget({ todoLists }: QuickTaskWidgetProps) {
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs text-stone-500 dark:text-stone-400">
-                        Added to your selected list
+                        {todoLists.length === 0
+                            ? 'Create a list or add a task to start with a default list'
+                            : 'Added to your selected list'}
                     </span>
                     <button
                         type="submit"
@@ -145,6 +168,13 @@ export function QuickTaskWidget({ todoLists }: QuickTaskWidgetProps) {
                     </button>
                 </div>
             </form>
+
+            {newListOpen && (
+                <NewListDialog
+                    stayOnPage
+                    onClose={() => setNewListOpen(false)}
+                />
+            )}
         </div>
     );
 }

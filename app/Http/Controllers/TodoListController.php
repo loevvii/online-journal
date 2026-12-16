@@ -24,6 +24,10 @@ class TodoListController extends Controller
             'description' => $validated['description'] ?? null,
         ]);
 
+        if ($request->boolean('stay_on_page')) {
+            return redirect()->back()->with('success', 'List created.');
+        }
+
         return redirect()
             ->route('todos', ['list' => $todoList->id])
             ->with('success', 'List created.');

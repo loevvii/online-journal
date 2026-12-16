@@ -173,6 +173,26 @@ test('dashboard habit statistics and heatmap use authenticated user data', funct
         );
 });
 
+test('can create a to-do list from the dashboard without leaving it', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)
+        ->from(route('dashboard'))
+        ->post(route('todo-lists.store'), [
+            'name' => 'Errands',
+            'description' => '',
+            'stay_on_page' => true,
+        ]);
+
+    $response->assertRedirect(route('dashboard'))
+        ->assertSessionHas('success', 'List created.');
+
+    $this->assertDatabaseHas('todo_lists', [
+        'user_id' => $user->id,
+        'name' => 'Errands',
+    ]);
+});
+
 test('dashboard calendar month navigation returns real activity', function () {
     $this->travelTo(CarbonImmutable::parse('2026-12-16 12:00:00', 'UTC'));
     $user = User::factory()->create();

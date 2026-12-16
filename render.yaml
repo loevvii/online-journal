@@ -1,0 +1,55 @@
+services:
+    - type: web
+      name: daybook
+      runtime: docker
+      plan: free
+      branch: main
+      dockerfilePath: ./Dockerfile
+      dockerContext: .
+      healthCheckPath: /health
+      autoDeploy: true
+      envVars:
+          - key: APP_NAME
+            value: Daybook
+          - key: APP_ENV
+            value: production
+          - key: APP_DEBUG
+            value: 'false'
+          - key: APP_KEY
+            sync: false
+          - key: APP_URL
+            sync: false
+          - key: APP_LOCALE
+            value: en
+          - key: DB_CONNECTION
+            value: pgsql
+          - key: DB_URL
+            fromDatabase:
+                name: daybook-db
+                property: connectionString
+          - key: DB_SSLMODE
+            value: prefer
+          - key: SESSION_DRIVER
+            value: database
+          - key: SESSION_SECURE_COOKIE
+            value: 'true'
+          - key: SESSION_HTTP_ONLY
+            value: 'true'
+          - key: SESSION_SAME_SITE
+            value: lax
+          - key: CACHE_STORE
+            value: database
+          - key: QUEUE_CONNECTION
+            value: database
+          - key: LOG_CHANNEL
+            value: stderr
+          - key: LOG_LEVEL
+            value: info
+          - key: BCRYPT_ROUNDS
+            value: '12'
+
+databases:
+    - name: daybook-db
+      plan: free
+      databaseName: daybook
+      user: daybook

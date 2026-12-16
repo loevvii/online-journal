@@ -26,15 +26,12 @@ RUN apt-get update \
         git \
         unzip \
         libpq-dev \
-        libonig-dev \
     && rm -rf /var/lib/apt/lists/*
 
 RUN docker-php-ext-install -j2 \
         pdo_pgsql \
         pgsql \
-        mbstring \
-        bcmath \
-        opcache
+        bcmath
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node

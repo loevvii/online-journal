@@ -14,22 +14,27 @@ WORKDIR /var/www/html
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
+        autoconf \
+        dpkg-dev \
+        file \
+        g++ \
+        gcc \
+        libc-dev \
+        make \
+        pkg-config \
+        re2c \
         git \
         unzip \
         libpq-dev \
         libonig-dev \
-        libicu-dev \
-        libzip-dev \
-        pkg-config \
-    && docker-php-ext-install \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN docker-php-ext-install -j2 \
         pdo_pgsql \
         pgsql \
         mbstring \
         bcmath \
-        intl \
-        opcache \
-        pcntl \
-    && rm -rf /var/lib/apt/lists/*
+        opcache
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
@@ -62,7 +67,6 @@ RUN apt-get update \
         nginx \
         libpq5 \
         libonig5 \
-        libicu72 \
         ca-certificates \
         util-linux \
     && rm -rf /var/lib/apt/lists/* \

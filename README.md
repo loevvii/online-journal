@@ -27,7 +27,7 @@ Observed in the development environment and configuration:
 - PostgreSQL **18** (local 18.7; Render managed PostgreSQL works)
 - Docker (for container builds)
 
-PHP extensions used by the application and Docker image: `pdo_pgsql`, `pgsql`, `mbstring`, `bcmath`, `intl`, `opcache`, `pcntl`, plus Laravel's standard built-in extensions.
+PHP extensions used by the application and Docker image: `pdo_pgsql`, `pgsql`, `mbstring`, `bcmath`, `opcache`, plus Laravel's standard built-in extensions.
 
 ## Local Development Setup
 

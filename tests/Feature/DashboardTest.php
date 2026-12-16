@@ -1,10 +1,13 @@
 <?php
 
 use App\Enums\TaskPriority;
+use App\Models\Habit;
+use App\Models\HabitCompletion;
 use App\Models\Note;
 use App\Models\TodoList;
 use App\Models\TodoTask;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('redirects guests from the dashboard to login', function () {
@@ -139,5 +142,48 @@ test('quick task creation updates dashboard statistics and uses the chosen list'
             ->where('todoStats.overdue', 1)
             ->where('todoStats.completed', 0)
             ->where('todoLists.0.name', 'Home')
+        );
+});
+
+test('dashboard habit statistics and heatmap use authenticated user data', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-16 12:00:00', 'UTC'));
+    $user = User::factory()->create();
+    $habit = Habit::factory()->for($user)->scheduledOn([3])->create([
+        'name' => 'Dashboard habit',
+        'created_at' => CarbonImmutable::parse('2026-12-01 09:00:00', 'UTC'),
+    ]);
+    HabitCompletion::factory()->forHabit($habit, '2026-12-16')->create();
+
+    $otherUser = User::factory()->create();
+    $otherHabit = Habit::factory()->for($otherUser)->create([
+        'created_at' => CarbonImmutable::parse('2026-12-01 09:00:00', 'UTC'),
+    ]);
+    HabitCompletion::factory()->forHabit($otherHabit, '2026-12-16')->create();
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('habitData.year', 2026)
+            ->where('habitData.summary.totalCompletions', 1)
+            ->where('habitData.summary.currentStreak', 1)
+            ->where('habitData.summary.bestStreak', 1)
+            ->has('habitData.weeks')
+            ->where('calendar.month', '2026-12')
+            ->where('calendar.activity.2026-12-16.habits', 1)
+        );
+});
+
+test('dashboard calendar month navigation returns real activity', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-16 12:00:00', 'UTC'));
+    $user = User::factory()->create();
+    $note = Note::factory()->for($user)->create(['title' => 'November note']);
+    $note->forceFill(['created_at' => CarbonImmutable::parse('2026-11-05 10:00:00', 'UTC')])->saveQuietly();
+
+    $this->actingAs($user)
+        ->get(route('dashboard', ['calendar_month' => '2026-11', 'calendar_date' => '2026-11-05']))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('calendar.month', '2026-11')
+            ->where('calendar.selectedDate', '2026-11-05')
+            ->where('calendar.activity.2026-11-05.notes', 1)
         );
 });

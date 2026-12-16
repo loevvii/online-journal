@@ -13,8 +13,8 @@ export function HabitStatsWidget({ summary }: HabitStatsWidgetProps) {
             value: `${summary.currentStreak} ${summary.currentStreak === 1 ? 'day' : 'days'}`,
         },
         {
-            label: 'Longest streak',
-            value: `${summary.longestStreak} ${summary.longestStreak === 1 ? 'day' : 'days'}`,
+            label: 'Best streak',
+            value: `${summary.bestStreak} ${summary.bestStreak === 1 ? 'day' : 'days'}`,
         },
     ];
 

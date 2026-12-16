@@ -7,9 +7,7 @@ test('redirects guests from protected pages to login', function (string $routeNa
     $this->get(route($routeName))->assertRedirect(route('login'));
 })->with([
     'journal',
-    'habits',
     'sketchbook',
-    'calendar',
     'settings',
 ]);
 
@@ -22,9 +20,7 @@ test('renders each protected page for authenticated users', function (string $ro
         ->assertInertia(fn (Assert $page) => $page->component($component));
 })->with([
     ['journal', 'journal/index'],
-    ['habits', 'habits/index'],
     ['sketchbook', 'sketchbook/index'],
-    ['calendar', 'calendar/index'],
     ['settings', 'settings/index'],
 ]);
 

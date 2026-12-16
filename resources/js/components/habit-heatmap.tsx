@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { HabitHeatmapWeek, HabitLevel } from '@/lib/habits';
-import { formatMonthShort, formatShortDate } from '@/lib/dates';
+import { HEATMAP_WEEKDAY_LABELS } from '@/lib/habits';
+import { formatMonthShort, formatShortDate, parseDateKey } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 
 const CELL_SIZE = 16;
@@ -18,43 +19,67 @@ const levelClasses: Record<HabitLevel, string> = {
 
 type HabitHeatmapProps = {
     weeks: HabitHeatmapWeek[];
-    weekdayLabels: string[];
+    weekdayLabels?: string[];
+    selectedDate?: string | null;
+    onSelectDate?: (date: string) => void;
 };
 
-export function HabitHeatmap({ weeks, weekdayLabels }: HabitHeatmapProps) {
-    const [selectedKey, setSelectedKey] = useState<string | null>(null);
+export function HabitHeatmap({
+    weeks,
+    weekdayLabels = HEATMAP_WEEKDAY_LABELS,
+    selectedDate = null,
+    onSelectDate,
+}: HabitHeatmapProps) {
+    const [internalSelectedKey, setInternalSelectedKey] = useState<
+        string | null
+    >(null);
+    const selectedKey = selectedDate ?? internalSelectedKey;
 
-    const allDays = weeks.flatMap((week) => week.days);
+    const allDays = weeks
+        .flatMap((week) => week.days)
+        .filter((day) => day !== null);
     const selectedDay = selectedKey
         ? (allDays.find((day) => day.key === selectedKey) ?? null)
         : null;
     const totalWidth = weeks.length * WEEK_STEP - CELL_GAP;
 
     const monthLabels = weeks.flatMap((week, weekIndex) => {
-        const firstOfMonth = week.days.find((day) => day.date.getDate() === 1);
+        const firstOfMonth = week.days.find(
+            (day) => day !== null && parseDateKey(day.key).getDate() === 1,
+        );
 
         if (firstOfMonth) {
             return [
                 {
                     weekIndex,
-                    label: formatMonthShort(firstOfMonth.date),
+                    label: formatMonthShort(parseDateKey(firstOfMonth.key)),
                 },
             ];
         }
 
-        const firstDay = week.days[0];
+        const firstDay = week.days.find((day) => day !== null);
 
         if (weekIndex === 0 && firstDay) {
             return [
                 {
                     weekIndex,
-                    label: formatMonthShort(firstDay.date),
+                    label: formatMonthShort(parseDateKey(firstDay.key)),
                 },
             ];
         }
 
         return [];
     });
+
+    function selectDay(key: string) {
+        if (onSelectDate) {
+            onSelectDate(key);
+
+            return;
+        }
+
+        setInternalSelectedKey((current) => (current === key ? null : key));
+    }
 
     return (
         <div className="flex flex-col gap-2">
@@ -113,7 +138,14 @@ export function HabitHeatmap({ weeks, weekdayLabels }: HabitHeatmapProps) {
 
                                             const isSelected =
                                                 selectedKey === day.key;
-                                            const label = `${formatShortDate(day.date)}, ${day.count} ${day.count === 1 ? 'completion' : 'completions'}`;
+                                            const dateLabel = formatShortDate(
+                                                parseDateKey(day.key),
+                                            );
+                                            const label = day.isFuture
+                                                ? `${dateLabel}, upcoming`
+                                                : day.scheduled === 0
+                                                  ? `${dateLabel}, no habits scheduled`
+                                                  : `${dateLabel}, ${day.completed} of ${day.scheduled} habits completed`;
 
                                             return (
                                                 <button
@@ -122,16 +154,17 @@ export function HabitHeatmap({ weeks, weekdayLabels }: HabitHeatmapProps) {
                                                     title={label}
                                                     aria-label={label}
                                                     aria-pressed={isSelected}
+                                                    disabled={day.isFuture}
                                                     onClick={() =>
-                                                        setSelectedKey(
-                                                            isSelected
-                                                                ? null
-                                                                : day.key,
-                                                        )
+                                                        selectDay(day.key)
                                                     }
                                                     className={cn(
-                                                        'size-4 rounded-[3px] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-600',
+                                                        'size-4 rounded-[3px] transition-transform focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-600',
                                                         levelClasses[day.level],
+                                                        !day.isFuture &&
+                                                            'hover:scale-110',
+                                                        day.isFuture &&
+                                                            'cursor-default opacity-40',
                                                         isSelected &&
                                                             'ring-2 ring-stone-900 ring-offset-1 dark:ring-stone-100 dark:ring-offset-stone-900',
                                                     )}
@@ -149,7 +182,9 @@ export function HabitHeatmap({ weeks, weekdayLabels }: HabitHeatmapProps) {
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-stone-500 dark:text-stone-400">
                 <p aria-live="polite" className="min-h-4">
                     {selectedDay
-                        ? `${formatShortDate(selectedDay.date)} · ${selectedDay.count} ${selectedDay.count === 1 ? 'completion' : 'completions'}`
+                        ? selectedDay.scheduled === 0
+                            ? `${formatShortDate(parseDateKey(selectedDay.key))} · no habits scheduled`
+                            : `${formatShortDate(parseDateKey(selectedDay.key))} · ${selectedDay.completed}/${selectedDay.scheduled} completed`
                         : 'Hover or tap a day'}
                 </p>
                 <div className="flex items-center gap-1">

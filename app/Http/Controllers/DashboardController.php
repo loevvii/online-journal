@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\NoteResource;
 use App\Models\TodoTask;
+use App\Services\CalendarService;
+use App\Services\HabitService;
 use App\Services\TodoListService;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -12,12 +15,19 @@ use Inertia\Response;
 class DashboardController extends Controller
 {
     /**
-     * Display the dashboard with real notes and task statistics.
+     * Display the dashboard with real notes, tasks, habits, and calendar data.
      */
-    public function __invoke(Request $request, TodoListService $todoListService): Response
-    {
+    public function __invoke(
+        Request $request,
+        TodoListService $todoListService,
+        HabitService $habitService,
+        CalendarService $calendarService,
+    ): Response {
         $user = $this->authenticatedUser($request);
         $todoListService->ensureDefaultList($user);
+        $timezone = $user->timezone();
+        $today = CarbonImmutable::now($timezone)->toDateString();
+        $currentYear = CarbonImmutable::now($timezone)->year;
 
         $recentNote = $user->notes()
             ->with('category')
@@ -32,7 +42,7 @@ class DashboardController extends Controller
         $overdue = (clone $tasksQuery)
             ->where('is_completed', false)
             ->whereNotNull('due_date')
-            ->whereDate('due_date', '<', today()->toDateString())
+            ->whereDate('due_date', '<', $today)
             ->count();
         $completionRate = $total === 0 ? 0 : (int) round(($completed / $total) * 100);
 
@@ -47,6 +57,14 @@ class DashboardController extends Controller
             ->values()
             ->all();
 
+        $habitData = $habitService->heatmapForYear($user, $currentYear);
+
+        $calendarView = $calendarService->monthView(
+            $user,
+            $request->filled('calendar_month') ? $request->string('calendar_month')->toString() : null,
+            $request->filled('calendar_date') ? $request->string('calendar_date')->toString() : null,
+        );
+
         return Inertia::render('dashboard', [
             'recentNote' => $recentNote !== null
                 ? (new NoteResource($recentNote))->resolve($request)
@@ -59,6 +77,13 @@ class DashboardController extends Controller
                 'completionRate' => $completionRate,
             ],
             'todoLists' => $todoLists,
+            'habitData' => $habitData,
+            'calendar' => [
+                'month' => $calendarView['month'],
+                'selectedDate' => $calendarView['selectedDate'],
+                'today' => $calendarView['today'],
+                'activity' => $calendarView['activity'],
+            ],
         ]);
     }
 }

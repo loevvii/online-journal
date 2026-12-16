@@ -16,6 +16,7 @@ use Illuminate\Support\Carbon;
  * @property string $name
  * @property string $email
  * @property Carbon|null $email_verified_at
+ * @property string|null $timezone
  * @property string $password
  * @property string|null $remember_token
  * @property Carbon|null $created_at
@@ -39,6 +40,16 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the timezone used for the user's calendar dates.
+     */
+    public function timezone(): string
+    {
+        return is_string($this->timezone) && $this->timezone !== ''
+            ? $this->timezone
+            : (string) config('app.timezone', 'UTC');
     }
 
     /**
@@ -79,5 +90,25 @@ class User extends Authenticatable
     public function todoTasks(): HasMany
     {
         return $this->hasMany(TodoTask::class);
+    }
+
+    /**
+     * Get the user's habits.
+     *
+     * @return HasMany<Habit, $this>
+     */
+    public function habits(): HasMany
+    {
+        return $this->hasMany(Habit::class);
+    }
+
+    /**
+     * Get the user's habit completions.
+     *
+     * @return HasMany<HabitCompletion, $this>
+     */
+    public function habitCompletions(): HasMany
+    {
+        return $this->hasMany(HabitCompletion::class);
     }
 }

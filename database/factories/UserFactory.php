@@ -28,9 +28,20 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            'timezone' => 'UTC',
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Set the user's timezone.
+     */
+    public function withTimezone(string $timezone): static
+    {
+        return $this->state(fn (): array => [
+            'timezone' => $timezone,
+        ]);
     }
 
     /**

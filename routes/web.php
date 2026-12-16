@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HabitCompletionController;
 use App\Http\Controllers\HabitController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JournalController;
@@ -46,6 +47,12 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/todos/tasks/{todoTask}', [TodoTaskController::class, 'destroy'])->name('todo-tasks.destroy');
 
     Route::get('/habits', [HabitController::class, 'index'])->name('habits');
+    Route::post('/habits', [HabitController::class, 'store'])->name('habits.store');
+    Route::patch('/habits/{habit}', [HabitController::class, 'update'])->name('habits.update');
+    Route::delete('/habits/{habit}', [HabitController::class, 'destroy'])->name('habits.destroy');
+    Route::post('/habits/{habit}/completions', [HabitCompletionController::class, 'store'])->name('habits.completions.store');
+    Route::delete('/habits/{habit}/completions/{date}', [HabitCompletionController::class, 'destroy'])->name('habits.completions.destroy');
+
     Route::get('/sketchbook', [SketchbookController::class, 'index'])->name('sketchbook');
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');

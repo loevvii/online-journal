@@ -1,5 +1,4 @@
-import { Head } from '@inertiajs/react';
-import { useMemo } from 'react';
+import { Head, router } from '@inertiajs/react';
 import { Calendar } from '@/components/calendar';
 import { CurrentTime } from '@/components/current-time';
 import { DashboardCard } from '@/components/dashboard-card';
@@ -9,8 +8,10 @@ import { QuickActionsPanel } from '@/components/quick-actions-panel';
 import { RecentNoteWidget } from '@/components/recent-note-widget';
 import { TodoStatsWidget } from '@/components/todo-stats-widget';
 import AppLayout from '@/layouts/app-layout';
-import { buildMockHabitHeatmap } from '@/lib/habits';
+import type { HabitHeatmapData } from '@/lib/habits';
+import { dashboard } from '@/routes';
 import type {
+    CalendarMonthView,
     RecentNote,
     TodoListOption,
     TodoStatsSummary,
@@ -20,14 +21,35 @@ type DashboardProps = {
     recentNote: RecentNote | null;
     todoStats: TodoStatsSummary;
     todoLists: TodoListOption[];
+    habitData: HabitHeatmapData;
+    calendar: CalendarMonthView;
 };
 
 export default function Dashboard({
     recentNote,
     todoStats,
     todoLists,
+    habitData,
+    calendar,
 }: DashboardProps) {
-    const habitData = useMemo(() => buildMockHabitHeatmap(), []);
+    function visitCalendar(query: { month?: string; date?: string }) {
+        const params: Record<string, string> = {};
+
+        if (query.month) {
+            params.calendar_month = query.month;
+        }
+
+        if (query.date) {
+            params.calendar_date = query.date;
+        }
+
+        router.get(dashboard().url, params, {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+            only: ['calendar'],
+        });
+    }
 
     return (
         <AppLayout>
@@ -52,7 +74,26 @@ export default function Dashboard({
                     className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:overscroll-contain"
                 >
                     <DashboardCard title="Calendar">
-                        <Calendar />
+                        <Calendar
+                            compact
+                            month={calendar.month}
+                            selectedDate={calendar.selectedDate}
+                            today={calendar.today}
+                            activity={calendar.activity}
+                            onMonthChange={(month) => visitCalendar({ month })}
+                            onSelectDate={(date) =>
+                                visitCalendar({
+                                    month: calendar.month,
+                                    date,
+                                })
+                            }
+                            onToday={() =>
+                                visitCalendar({
+                                    month: calendar.today.slice(0, 7),
+                                    date: calendar.today,
+                                })
+                            }
+                        />
                     </DashboardCard>
 
                     <DashboardCard title="To-do statistics">
@@ -63,10 +104,7 @@ export default function Dashboard({
                         <div className="flex flex-col gap-3">
                             <HabitStatsWidget summary={habitData.summary} />
                             <div className="border-t border-stone-100 pt-3 dark:border-stone-800">
-                                <HabitHeatmap
-                                    weeks={habitData.weeks}
-                                    weekdayLabels={habitData.weekdayLabels}
-                                />
+                                <HabitHeatmap weeks={habitData.weeks} />
                             </div>
                         </div>
                     </DashboardCard>

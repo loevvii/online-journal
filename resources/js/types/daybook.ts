@@ -86,5 +86,64 @@ export type HabitSummary = {
     totalCompletions: number;
     completionRate: number;
     currentStreak: number;
-    longestStreak: number;
+    bestStreak: number;
+};
+
+export type HabitRecord = {
+    id: number;
+    name: string;
+    description: string | null;
+    color: string;
+    scheduledWeekdays: number[];
+    isActive: boolean;
+    createdAt: string | null;
+    updatedAt: string | null;
+    isScheduledOnDate: boolean;
+    isCompletedOnDate: boolean;
+    completionsCount: number;
+    recentCompletions: string[];
+};
+
+export type CalendarActivity = {
+    notes: number;
+    tasks: number;
+    habits: number;
+};
+
+export type CalendarMonthView = {
+    month: string;
+    selectedDate: string;
+    today: string;
+    activity: Record<string, CalendarActivity>;
+};
+
+export type CalendarAgendaNote = {
+    id: number;
+    title: string;
+    category: string | null;
+    createdAt: string | null;
+};
+
+export type CalendarAgendaTask = {
+    id: number;
+    title: string;
+    priority: TaskPriority;
+    isCompleted: boolean;
+    todoListId: number;
+    listName: string | null;
+};
+
+export type CalendarAgendaHabit = {
+    id: number;
+    name: string;
+    color: string;
+    scheduled: boolean;
+    completed: boolean;
+};
+
+export type CalendarAgenda = {
+    date: string;
+    notes: CalendarAgendaNote[];
+    tasks: CalendarAgendaTask[];
+    habits: CalendarAgendaHabit[];
 };

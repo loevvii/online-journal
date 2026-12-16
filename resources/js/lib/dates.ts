@@ -77,6 +77,16 @@ export function formatMonthShort(date: Date): string {
     return monthShortFormatter.format(date);
 }
 
+export function parseDateKey(key: string): Date {
+    const [year, month, day] = key.split('-').map(Number);
+
+    return new Date(year ?? 1970, (month ?? 1) - 1, day ?? 1, 12);
+}
+
+export function formatMonthKey(date: Date): string {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+
 export function formatDateTime(date: Date | string): string {
     const value = typeof date === 'string' ? new Date(date) : date;
 

@@ -1,6 +1,6 @@
 services:
     - type: web
-      name: daybook
+      name: day2day
       runtime: docker
       plan: free
       branch: main
@@ -10,7 +10,7 @@ services:
       autoDeploy: true
       envVars:
           - key: APP_NAME
-            value: Daybook
+            value: day2day
           - key: APP_ENV
             value: production
           - key: APP_DEBUG
@@ -25,7 +25,7 @@ services:
             value: pgsql
           - key: DB_URL
             fromDatabase:
-                name: daybook-db
+                name: day2day-db
                 property: connectionString
           - key: DB_SSLMODE
             value: prefer
@@ -49,7 +49,7 @@ services:
             value: '12'
 
 databases:
-    - name: daybook-db
+    - name: day2day-db
       plan: free
-      databaseName: daybook
-      user: daybook
+      databaseName: day2day
+      user: day2day

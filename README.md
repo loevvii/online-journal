@@ -1,4 +1,4 @@
-# Daybook
+# day2day
 
 A responsive personal journaling and productivity app built with Laravel, React, TypeScript, Inertia.js, Tailwind CSS, and PostgreSQL.
 
@@ -78,7 +78,7 @@ Local development defaults are documented in `.env.example`. For production/Rend
 
 | Variable                                                          | Required | Value / Notes                                                                                                                                      |
 | ----------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_NAME`                                                        | Yes      | `Daybook`                                                                                                                                          |
+| `APP_NAME`                                                        | Yes      | `day2day`                                                                                                                                          |
 | `APP_ENV`                                                         | Yes      | `production`                                                                                                                                       |
 | `APP_DEBUG`                                                       | Yes      | `false`                                                                                                                                            |
 | `APP_KEY`                                                         | Yes      | Generate once locally with `php artisan key:generate --show`; paste the full `base64:...` value into Render. Do **not** regenerate per deployment. |
@@ -123,7 +123,7 @@ The project includes:
 ### Build and test the image locally
 
 ```bash
-docker build -t daybook .
+docker build -t day2day .
 ```
 
 Run the container against a PostgreSQL instance (example using `host.docker.internal` on macOS/Windows; on Linux add `--add-host=host.docker.internal:host-gateway`):
@@ -139,7 +139,7 @@ docker run --rm -p 8080:8080 \
   -e DB_USERNAME=postgres \
   -e DB_PASSWORD="" \
   -e SESSION_SECURE_COOKIE=false \
-  daybook
+  day2day
 ```
 
 Then verify:
@@ -159,7 +159,7 @@ Expected response: `{"status":"ok"}`. The container runs `php artisan migrate --
 **Option B — Manual dashboard:**
 
 1. In Render, choose **New → PostgreSQL**.
-2. Choose a name (for example `daybook-db`), database name `daybook`, user `daybook`, and the free plan.
+2. Choose a name (for example `day2day-db`), database name `day2day`, user `day2day`, and the free plan.
 3. After creation, copy the **Internal Database URL** (for services in the same Render region) or the **External Database URL** for tools running outside Render.
 
 ### 2. Create the web service
@@ -207,13 +207,13 @@ Use Render's **External Database URL** from the PostgreSQL dashboard for backup 
 ### Backup (custom format)
 
 ```bash
-pg_dump "$RENDER_EXTERNAL_DATABASE_URL" --no-owner --no-acl -Fc -f daybook-backup.dump
+pg_dump "$RENDER_EXTERNAL_DATABASE_URL" --no-owner --no-acl -Fc -f day2day-backup.dump
 ```
 
 Plain SQL backup:
 
 ```bash
-pg_dump "$RENDER_EXTERNAL_DATABASE_URL" --no-owner --no-acl -f daybook-backup.sql
+pg_dump "$RENDER_EXTERNAL_DATABASE_URL" --no-owner --no-acl -f day2day-backup.sql
 ```
 
 ### Restore
@@ -221,14 +221,14 @@ pg_dump "$RENDER_EXTERNAL_DATABASE_URL" --no-owner --no-acl -f daybook-backup.sq
 For a plain SQL backup, restore into the target database (Render PostgreSQL external URL):
 
 ```bash
-psql "$RENDER_EXTERNAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f daybook-backup.sql
+psql "$RENDER_EXTERNAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f day2day-backup.sql
 ```
 
 For a custom-format backup:
 
 ```bash
 pg_restore --no-owner --no-acl --clean --if-exists \
-  -d "$RENDER_EXTERNAL_DATABASE_URL" daybook-backup.dump
+  -d "$RENDER_EXTERNAL_DATABASE_URL" day2day-backup.dump
 ```
 
 Notes:

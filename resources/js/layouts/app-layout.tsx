@@ -26,7 +26,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
                             <span className="flex size-7 items-center justify-center rounded-lg bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900">
                                 <Icon name="journal" className="size-3.5" />
                             </span>
-                            <span>Daybook</span>
+                            <span>day2day</span>
                         </Link>
                         <ThemeToggle />
                     </header>

@@ -40,7 +40,7 @@ export default function Register() {
     return (
         <AuthLayout
             title="Create your account"
-            description="Start your Daybook and keep your journal, tasks, and habits together."
+            description="Start your day2day and keep your journal, tasks, and habits together."
             footer={
                 <>
                     Already have an account?{' '}

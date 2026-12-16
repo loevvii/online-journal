@@ -129,7 +129,7 @@ export function MobileNav() {
                         <div className="mb-4 flex items-center justify-between gap-3 px-1">
                             <div className="flex min-w-0 items-center gap-3">
                                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stone-200 text-xs font-semibold text-stone-700 dark:bg-stone-700 dark:text-stone-100">
-                                    {getInitials(user?.name ?? 'Daybook user')}
+                                    {getInitials(user?.name ?? 'day2day user')}
                                 </span>
                                 <div className="min-w-0">
                                     <p className="truncate text-sm font-medium text-stone-900 dark:text-stone-100">

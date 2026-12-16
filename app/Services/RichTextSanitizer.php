@@ -49,7 +49,7 @@ class RichTextSanitizer
         $document = new DOMDocument('1.0', 'UTF-8');
         $previous = libxml_use_internal_errors(true);
         $document->loadHTML(
-            '<?xml encoding="UTF-8"><div id="daybook-rich-text-root">'.$html.'</div>',
+            '<?xml encoding="UTF-8"><div id="day2day-rich-text-root">'.$html.'</div>',
             LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD,
         );
         libxml_clear_errors();

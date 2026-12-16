@@ -7,7 +7,7 @@
         <script>
             (function () {
                 try {
-                    var stored = localStorage.getItem('daybook-theme');
+                    var stored = localStorage.getItem('day2day-theme');
                     var dark = stored
                         ? stored === 'dark'
                         : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -32,7 +32,7 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Daybook') }}</title>
+            <title>{{ config('app.name', 'day2day') }}</title>
         </x-inertia::head>
     </head>
     <body class="min-h-full font-sans antialiased">

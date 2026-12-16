@@ -91,7 +91,7 @@ RUN chmod +x /usr/local/bin/entrypoint.sh \
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
-    APP_NAME=Daybook \
+    APP_NAME=day2day \
     APP_LOCALE=en \
     DB_CONNECTION=pgsql \
     LOG_CHANNEL=stderr \

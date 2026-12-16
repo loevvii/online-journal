@@ -21,7 +21,7 @@ export function AppSidebar() {
                     <span className="flex size-8 items-center justify-center rounded-lg bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900">
                         <Icon name="journal" className="size-4" />
                     </span>
-                    <span>Daybook</span>
+                    <span>day2day</span>
                 </Link>
             </div>
 
@@ -70,7 +70,7 @@ export function AppSidebar() {
             <div className="border-t border-stone-200 pt-4 dark:border-stone-800">
                 <div className="flex items-center gap-3 px-1">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stone-200 text-xs font-semibold text-stone-700 dark:bg-stone-700 dark:text-stone-100">
-                        {getInitials(user?.name ?? 'Daybook user')}
+                        {getInitials(user?.name ?? 'day2day user')}
                     </span>
                     <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-stone-900 dark:text-stone-100">

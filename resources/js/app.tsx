@@ -1,6 +1,6 @@
 import { createInertiaApp } from '@inertiajs/react';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Daybook';
+const appName = import.meta.env.VITE_APP_NAME || 'day2day';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

@@ -36,10 +36,10 @@ export default function Login() {
     return (
         <AuthLayout
             title="Welcome back"
-            description="Sign in to your Daybook and pick up where you left off."
+            description="Sign in to your day2day and pick up where you left off."
             footer={
                 <>
-                    New to Daybook?{' '}
+                    New to day2day?{' '}
                     <Link href={register()} className={textLinkClassName}>
                         Create an account
                     </Link>

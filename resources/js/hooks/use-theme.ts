@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'daybook-theme';
+const STORAGE_KEY = 'day2day-theme';
 const listeners = new Set<() => void>();
 let currentTheme: Theme | null = null;
 
